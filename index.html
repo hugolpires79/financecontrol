@@ -358,6 +358,21 @@ h4.mini-h{font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:v
   .app-header{padding-top:calc(14px + env(safe-area-inset-top, 0px));}
   .login-screen{max-height:100%; overflow-y:auto; padding:calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));}
 }
+/* ícones: o iPhone zerava o tamanho do SVG dentro dos botões */
+.icon-btn,.round-btn{padding:0; flex-shrink:0; -webkit-appearance:none; appearance:none;}
+.icon-btn svg,.round-btn svg{width:18px; height:18px; min-width:18px; flex-shrink:0;}
+.btn-primary svg,.btn-secondary svg{width:14px; height:14px; vertical-align:-2px;}
+/* barra inferior encostada na borda */
+@media (max-width:600px), (display-mode:standalone) and (pointer:coarse){
+  .bottom-nav{height:calc(62px + max(env(safe-area-inset-bottom, 0px) - 14px, 0px)); padding-bottom:max(env(safe-area-inset-bottom, 0px) - 14px, 0px);}
+  .app-body{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px));}
+  .select-bar,.toast{bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
+}
+/* app instalado: usa a altura total da tela (evita vão embaixo no iPhone) */
+@media (display-mode:standalone) and (pointer:coarse) and (orientation:portrait){
+  html,body{height:100vh; overflow:hidden;}
+  .app{bottom:auto; height:100vh;}
+}
 </style>
 </head>
 <body>
