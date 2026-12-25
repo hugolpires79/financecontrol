@@ -351,6 +351,13 @@ h4.mini-h{font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:v
 .avatar{width:100%;height:100%;border-radius:11px;object-fit:cover;}
 .avatar-big{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--surface-3);display:block;margin:0 auto 10px;}
 .swipe-actions .act-edit{background:var(--purple);}
+/* ===== CELULAR: tela cheia respeitando barra de status e barra inferior ===== */
+@media (max-width:600px), (display-mode:standalone) and (pointer:coarse){
+  body{padding:0; min-height:0;}
+  .app{position:fixed; inset:0; width:auto; max-width:none; height:auto; border:none; border-radius:0;}
+  .app-header{padding-top:calc(14px + env(safe-area-inset-top, 0px));}
+  .login-screen{max-height:100%; overflow-y:auto; padding:calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));}
+}
 </style>
 </head>
 <body>
